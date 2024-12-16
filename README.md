@@ -22,11 +22,31 @@ A platform that combines agricultural tourism with digital convenience, offering
 
 ## ตั้งค่าฐานข้อมูลและ Environment Variables 
    
-   - สร้างไฟล์ `.env` ใน root directory และเพิ่มค่าต่าง ๆ ที่จำเป็น เช่น:
+   - สร้างไฟล์ `.env` ใน root directory และเพิ่มค่า:
+
+     **backend**
      ```env
      MONGO_URI=your_mongodb_connection_string
      JWT_SECRET=your_jwt_secret
-     CLOUDINARY_URL=your_cloudinary_connection_string
+     FRONTEND_URL = your_frontend_port
+      
+     CLOUDINARY_NAME = your_cloudinary_name_connection_string
+     CLOUDINARY_API_KEY = your_cloudinary_connection_string
+     CLOUDINARY_SECRET_KEY = your_cloudinary_secret_key_connection_string
+      
+     ADMIN_EMAIL = 'admin@pineapple.slice.com'
+     ADMIN_PASSWORD = 'your_admin_password'
+
+     ```
+
+     **frontend**
+     ```env
+     VITE_BACKEND_URL = your_backend_port
+     ```
+
+     **admin**
+     ```env
+     VITE_BACKEND_URL = your_backend_port
      ```
 
 ---
@@ -67,6 +87,16 @@ A platform that combines agricultural tourism with digital convenience, offering
 
 ---
 
+## website deploy
+   - **Frontend**: https://pineapple-slice-frontend.onrender.com
+   - **Backend**: https://pineapple-slice-backend.onrender.com
+   - **Admin Panel**: https://pineapple-slice-admin.onrender.com
+
+---
+
 **หมายเหตุ**: ก่อนเริ่มต้น, ควรติดตั้ง **Node.js** และ **Git** ก่อน
 
 Enjoy building the Pineapple Farm Platform! 🍍
+
+---
+Slide: https://www.canva.com/design/DAGY0fHM7N0/sLhFH6iJ15X28xC67hycbg/edit
