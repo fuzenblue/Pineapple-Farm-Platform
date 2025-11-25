@@ -1,101 +1,87 @@
 # Pineapple Farm Platform
 
-A platform that combines agricultural tourism with digital convenience, offering workshops, sustainable farming insights, and pineapple-inspired experiences.
+A web app for a pineapple farm. Customers can book workshops, order products and read articles on the main site. Staff use a separate admin site to add workshops and products, view bookings and update order status.
 
----
+The repository has three parts:
 
-## การติดตั้งโปรเจกต์  
+| Folder | Purpose | Main technologies |
+|---|---|---|
+| `frontend/` | Customer site | React, Vite, Tailwind CSS, daisyUI |
+| `admin/` | Admin site | React, Vite, Tailwind CSS, daisyUI |
+| `backend/` | API used by both sites | Express, Mongoose, JWT |
 
-**ติดตั้ง Dependencies สำหรับทั้ง Frontend และ Backend**
+Data is stored in MongoDB. Uploaded images and videos go to Cloudinary.
 
-   ### ติดตั้ง dependencies สำหรับ **Frontend**:
-   ไปที่โฟลเดอร์ `frontend` แล้วรันคำสั่ง:
-   ```bash
-   npm install
-   ```
+Card payment is simulated: the order is saved as paid, but no money is charged.
 
-   ### ติดตั้ง dependencies สำหรับ **Admin Panel**:
-   ไปที่โฟลเดอร์ `admin` แล้วรันคำสั่ง:
-   ```bash
-   npm install
-   ```
+## Requirements
 
-## ตั้งค่าฐานข้อมูลและ Environment Variables 
-   
-   - สร้างไฟล์ `.env` ใน root directory และเพิ่มค่า:
+- Node.js 18, or 20 and later (Vite 5 does not support 16 or 19)
+- A MongoDB database, either local or on Atlas
+- A Cloudinary account, if you want to test image and video uploads
 
-     **backend**
-     ```env
-     MONGO_URI=your_mongodb_connection_string
-     JWT_SECRET=your_jwt_secret
-     FRONTEND_URL = your_frontend_port
-      
-     CLOUDINARY_NAME = your_cloudinary_name_connection_string
-     CLOUDINARY_API_KEY = your_cloudinary_connection_string
-     CLOUDINARY_SECRET_KEY = your_cloudinary_secret_key_connection_string
-      
-     ADMIN_EMAIL = 'admin@pineapple.slice.com'
-     ADMIN_PASSWORD = 'your_admin_password'
+## Installation
 
-     ```
+```bash
+git clone https://github.com/fuzenblue/Pineapple-Farm-Platform.git
+cd Pineapple-Farm-Platform
+npm install --prefix backend
+npm install --prefix frontend
+npm install --prefix admin
+```
 
-     **frontend**
-     ```env
-     VITE_BACKEND_URL = your_backend_port
-     ```
+## Configuration
 
-     **admin**
-     ```env
-     VITE_BACKEND_URL = your_backend_port
-     ```
+Copy the example file to `.env` in each folder:
 
----
-**รันโปรเจกต์**
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+cp admin/.env.example admin/.env
+```
 
-   ### รัน **Frontend**:
-   ไปที่โฟลเดอร์ frontend แล้วรันคำสั่ง:
-   ```bash
-   npm run dev
-   ```
+Then fill in `backend/.env`:
 
-   ### รัน **Backend**:
-   ไปที่โฟลเดอร์ backend แล้วรันคำสั่ง:
-   ```bash
-   npm run server
-   ```
+| Variable | Value |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string without a database name. The code appends `/pineapple_slice`. |
+| `JWT_SECRET` | A long random string |
+| `CLOUDINARY_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_SECRET_KEY` | Credentials from your Cloudinary dashboard |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The login you want to use for the admin site |
+| `PORT` | API port, 4000 by default |
 
-   ### รัน **Admin Panel**:
-   ไปที่โฟลเดอร์ admin แล้วรันคำสั่ง:
-   ```bash
-   npm run dev
-   ```
+The `.env` files in `frontend` and `admin` only contain `VITE_BACKEND_URL`. Leave it as it is unless you change the API port.
 
-**หยุดการทำงานของโปรเจกต์**  
-   หากต้องการหยุดโปรเจกต์, ให้กด `Ctrl + C` ใน terminal ที่กำลังรันโปรเจกต์
+Do not commit `.env` files.
 
-**ตรวจสอบการทำงาน**
-   เปิดเบราว์เซอร์แล้วตรวจสอบการทำงานของโปรเจกต์โดยไปที่:
-   - **Frontend**: `http://localhost:5173`
-   - **Backend**: `http://localhost:4000`  
-   - **Admin Panel**: `http://localhost:5174`
+## Running the project
 
----
+Open three terminals and run these in order:
 
-## รหัสผ่านเข้าแอดมิน  
-- **Admin Email**: `admin@pineapple.slice.com`  
-- **Admin Password**: `your_admin_password`
+```bash
+npm run server --prefix backend
+```
 
----
+```bash
+npm run dev --prefix frontend
+```
 
-## website deploy
-   - **Frontend**: https://pineapple-slice-frontend.onrender.com
-   - **Backend**: https://pineapple-slice-backend.onrender.com
-   - **Admin Panel**: https://pineapple-slice-admin.onrender.com
+```bash
+npm run dev --prefix admin
+```
 
----
+| Part | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Admin | http://localhost:5174 |
+| API | http://localhost:4000 |
 
-**หมายเหตุ**: ก่อนเริ่มต้น, ควรติดตั้ง **Node.js** และ **Git** ก่อน
+Start the frontend before the admin site. Both try port 5173 first, and whichever starts second moves to 5174.
 
-Enjoy building the Pineapple Farm Platform! 🍍
+Log in to the admin site with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` you set in `backend/.env`.
 
----
+## Live sites
+
+- Frontend: https://pineapple-slice-frontend.onrender.com
+- Admin: https://pineapple-slice-admin.onrender.com
+- API: https://pineapple-slice-backend.onrender.com
